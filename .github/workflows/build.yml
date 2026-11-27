@@ -4,7 +4,7 @@ name: Build Smart Invoice APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -26,17 +27,39 @@ jobs:
           mkdir project
           unzip "MizanurRahmanSmartInvoice_AndroidProject(1).zip" -d project
 
+      - name: Fix Java Kotlin version
+        run: |
+          FILE=$(find project -name "build.gradle.kts" | grep "/app/" | head -1)
+          echo "Found file: $FILE"
+          python3 - "$FILE" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p).read()
+          block = '''
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          '''
+          if 'compileOptions {' not in s:
+              s = s.replace('android {', 'android {\n' + block, 1)
+          open(p, 'w').write(s)
+          PY
+
       - name: Build APK
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Assemble APK
-        run: gradle -p project assembleDebug
+        run: |
+          cd project
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Smart-Invoice-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/build/outputs/apk/debug/*.apk
           
