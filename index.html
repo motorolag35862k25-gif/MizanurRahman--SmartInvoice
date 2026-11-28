@@ -1,92 +1,149 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Invoice</title>
+
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,'Noto Sans Bengali',sans-serif;background:#f3f5f9;color:#172033;margin:0;padding:14px}
-.sheet{max-width:760px;margin:auto;background:white;padding:20px;border-radius:16px;box-shadow:0 4px 20px #0001}
-h1{text-align:center;margin:0;color:#183b68;font-size:24px}
-.sub{text-align:center;color:#667085;margin:6px 0 18px}
+body{
+ font-family:Arial,'Noto Sans Bengali',sans-serif;
+ background:#f3f5f9;color:#172033;
+ margin:0;padding:12px
+}
+.sheet{
+ max-width:760px;margin:auto;background:white;
+ padding:18px;border-radius:15px;
+ box-shadow:0 4px 20px #0001
+}
+h1{text-align:center;color:#183b68;margin:5px}
+.sub{text-align:center;color:#667085;margin-bottom:20px}
+h3{color:#183b68;font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{font-size:13px;color:#475467;display:block;margin:8px 0 4px}
-input,textarea,select{width:100%;padding:10px;border:1px solid #ccd3df;border-radius:8px;font:inherit;background:white}
-textarea{min-height:68px}
-.section{border-top:1px solid #e5e9f0;margin-top:16px;padding-top:12px}
-h3{font-size:16px;color:#183b68;margin:4px 0 8px}
-.item{border:1px solid #e1e6ef;border-radius:10px;padding:10px;margin:8px 0}
-.totals{margin-top:14px;background:#f7f9fc;padding:12px;border-radius:10px}
-.line{display:flex;justify-content:space-between;padding:5px 0}
-.grand{font-size:20px;font-weight:bold;color:#14532d;border-top:1px solid #ccd3df;margin-top:5px;padding-top:10px}
-.btn{border:0;border-radius:9px;padding:11px 14px;background:#1d4ed8;color:white;font-weight:bold;margin:8px 5px 0 0}
+label{display:block;font-size:13px;margin:8px 0 4px;color:#475467}
+input,textarea,select{
+ width:100%;padding:11px;border:1px solid #ccd3df;
+ border-radius:8px;font:inherit;background:white
+}
+textarea{min-height:65px}
+.section{border-top:1px solid #e5e9f0;margin-top:17px;padding-top:10px}
+.item{
+ border:1px solid #e1e6ef;border-radius:10px;
+ padding:10px;margin:10px 0
+}
+.line{display:flex;justify-content:space-between;padding:6px 0}
+.totals{background:#f7f9fc;padding:12px;border-radius:10px;margin-top:12px}
+.grand{font-size:20px;font-weight:bold;color:#14532d;border-top:1px solid #ccd3df}
+.btn{
+ border:0;border-radius:8px;padding:11px 14px;
+ background:#1d4ed8;color:white;font-weight:bold;
+ margin:5px 3px;cursor:pointer
+}
 .secondary{background:#475467}
-.actions{text-align:center;margin-top:16px}
+.danger{background:#b42318}
+.green{background:#16803c}
+.actions{text-align:center;margin-top:15px}
+.saved{
+ border:1px solid #dce2ec;padding:12px;
+ margin:10px 0;border-radius:10px;background:#fff
+}
+.saved p{margin:5px 0}
 .small{font-size:12px;color:#667085}
+#savedArea{margin-top:15px}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr 1fr}
+ .sheet{padding:13px}
+ .btn{font-size:13px;padding:10px}
+}
 @media print{
-body{background:white;padding:0}
-.sheet{box-shadow:none;border-radius:0;padding:8px}
-.actions,.add,.remove{display:none!important}
-input,textarea,select{border:0;padding:2px}
-.item{break-inside:avoid}
+ body{background:white;padding:0}
+ .sheet{box-shadow:none;border-radius:0;padding:8px}
+ .no-print,#savedArea{display:none!important}
+ input,textarea,select{border:0;padding:2px;appearance:none}
+ .item{break-inside:avoid}
 }
 </style>
 </head>
+
 <body>
 <main class="sheet">
+
 <h1>মোঃ মিজানুর রহমান</h1>
 <div class="sub">SMART INVOICE / PAYMENT RECEIPT</div>
 
 <div class="grid">
-<div><label>ইনভয়েস নম্বর</label><input id="inv" value="INV-001"></div>
-<div><label>তারিখ</label><input id="date" type="date"></div>
-<div><label>গ্রাহকের নাম</label><input id="customerName" placeholder="নাম লিখুন"></div>
-<div><label>মোবাইল নম্বর</label><input id="customerPhone" placeholder="01XXXXXXXXX"></div>
+ <div>
+  <label>ইনভয়েস নম্বর</label>
+  <input id="inv" value="INV-001">
+ </div>
+ <div>
+  <label>তারিখ</label>
+  <input id="date" type="date">
+ </div>
+ <div>
+  <label>গ্রাহকের নাম</label>
+  <input id="customerName" placeholder="নাম লিখুন">
+ </div>
+ <div>
+  <label>মোবাইল নম্বর</label>
+  <input id="customerPhone" placeholder="01XXXXXXXXX">
+ </div>
 </div>
 
 <div class="section">
 <h3>পণ্য / সেবার বিবরণ</h3>
-<div id="items">
-<div class="item">
-<label>বিবরণ</label>
-<textarea placeholder="পণ্য বা কাজের বিস্তারিত লিখুন"></textarea>
-<div class="grid">
-<div><label>পরিমাণ</label><input class="qty" type="number" value="1" min="0" oninput="calc()"></div>
-<div><label>একক মূল্য (৳)</label><input class="price" type="number" value="0" min="0" oninput="calc()"></div>
-</div>
-<div class="line"><span>লাইন মোট</span><b class="lineTotal">৳0.00</b></div>
-<button type="button" class="btn secondary remove" onclick="this.parentElement.remove();calc()">মুছুন</button>
-</div>
-</div>
-<button type="button" class="btn add" onclick="addItem()">+ নতুন আইটেম</button>
+<div id="items"></div>
+<button class="btn no-print" type="button" onclick="addItem()">+ নতুন আইটেম</button>
 </div>
 
 <div class="section">
 <h3>হিসাব</h3>
 <div class="grid">
-<div><label>ডিসকাউন্ট / বিয়োগ (৳)</label><input id="discount" type="number" value="0" oninput="calc()"></div>
-<div><label>অতিরিক্ত চার্জ / যোগ (৳)</label><input id="extra" type="number" value="0" oninput="calc()"></div>
-<div><label>জমা (৳)</label><input id="paid" type="number" value="0" oninput="calc()"></div>
-<div><label>পেমেন্ট পদ্ধতি</label>
-<select id="paymentMethod">
-<option>নগদ</option><option>বিকাশ</option><option>নগদ (Nagad)</option><option>ব্যাংক</option><option>অন্যান্য</option>
-</select></div>
-<div><label>ট্রানজেকশন আইডি</label><input id="transactionId" placeholder="প্রযোজ্য হলে লিখুন"></div>
-<div><label>পেমেন্ট অবস্থা</label>
-<select id="paymentStatus">
-<option>আংশিক পরিশোধ</option><option>সম্পূর্ণ পরিশোধ</option><option>বকেয়া</option>
-</select></div>
+ <div>
+  <label>ডিসকাউন্ট / বিয়োগ (৳)</label>
+  <input id="discount" type="number" value="0" min="0" oninput="calc()">
+ </div>
+ <div>
+  <label>অতিরিক্ত চার্জ / যোগ (৳)</label>
+  <input id="extra" type="number" value="0" min="0" oninput="calc()">
+ </div>
+ <div>
+  <label>জমা (৳)</label>
+  <input id="paid" type="number" value="0" min="0" oninput="calc()">
+ </div>
+ <div>
+  <label>পেমেন্ট পদ্ধতি</label>
+  <select id="paymentMethod">
+   <option>নগদ</option>
+   <option>বিকাশ</option>
+   <option>নগদ (Nagad)</option>
+   <option>ব্যাংক</option>
+   <option>অন্যান্য</option>
+  </select>
+ </div>
+ <div>
+  <label>ট্রানজেকশন আইডি</label>
+  <input id="transactionId" placeholder="প্রযোজ্য হলে লিখুন">
+ </div>
+ <div>
+  <label>পেমেন্ট অবস্থা</label>
+  <select id="paymentStatus">
+   <option>আংশিক পরিশোধ</option>
+   <option>সম্পূর্ণ পরিশোধ</option>
+   <option>বকেয়া</option>
+  </select>
+ </div>
 </div>
 
 <div class="totals">
-<div class="line"><span>সাবটোটাল</span><b id="subtotal">৳0.00</b></div>
-<div class="line"><span>ডিসকাউন্ট</span><b id="dshow">৳0.00</b></div>
-<div class="line"><span>অতিরিক্ত চার্জ</span><b id="eshow">৳0.00</b></div>
-<div class="line grand"><span>সর্বমোট</span><b id="grand">৳0.00</b></div>
-<div class="line"><span>জমা</span><b id="pshow">৳0.00</b></div>
-<div class="line"><span>বকেয়া</span><b id="due">৳0.00</b></div>
+ <div class="line"><span>সাবটোটাল</span><b id="subtotal">৳0.00</b></div>
+ <div class="line"><span>ডিসকাউন্ট</span><b id="dshow">৳0.00</b></div>
+ <div class="line"><span>অতিরিক্ত চার্জ</span><b id="eshow">৳0.00</b></div>
+ <div class="line grand"><span>সর্বমোট</span><b id="grand">৳0.00</b></div>
+ <div class="line"><span>জমা</span><b id="pshow">৳0.00</b></div>
+ <div class="line"><span>বকেয়া</span><b id="due">৳0.00</b></div>
 </div>
 </div>
 
@@ -95,129 +152,234 @@ input,textarea,select{border:0;padding:2px}
 <textarea id="notes" placeholder="প্রয়োজনীয় নোট লিখুন"></textarea>
 </div>
 
-<div class="actions">
-<button type="button" class="btn" onclick="saveData()">তথ্য সংরক্ষণ</button>
-<button type="button" class="btn secondary" onclick="printInvoice()">PDF / প্রিন্ট</button>
-<button type="button" class="btn secondary" onclick="loadData()">সংরক্ষিত তথ্য আনুন</button>
+<div class="actions no-print">
+ <button class="btn green" onclick="saveInvoice()">তথ্য সংরক্ষণ</button>
+ <button class="btn secondary" onclick="printInvoice()">PDF / প্রিন্ট</button>
+ <button class="btn secondary" onclick="newInvoice()">নতুন ইনভয়েস</button>
 </div>
-<p class="small">তথ্য এই মোবাইলের অ্যাপেই সংরক্ষিত থাকবে। অ্যাপের ডেটা মুছে ফেললে সংরক্ষিত তথ্য হারাতে পারে।</p>
+
+<div class="section no-print">
+<h3>সংরক্ষিত ইনভয়েস</h3>
+<input id="search" placeholder="নাম / মোবাইল / ইনভয়েস নম্বর দিয়ে খুঁজুন" oninput="showSaved()">
+<div id="savedArea">
+ <p class="small">সংরক্ষিত ইনভয়েস এখানে দেখা যাবে।</p>
+</div>
+</div>
+
+<p class="small no-print">
+আপনার ইনভয়েস এই মোবাইলের ব্রাউজার স্টোরেজে সংরক্ষিত থাকবে।
+নিয়মিত ব্যাকআপ রাখুন।
+</p>
+
 </main>
 
 <script>
-(function(){
-const d=new Date();
-d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-document.getElementById('date').value=d.toISOString().slice(0,10);
-})();
+const KEY='smartInvoiceRecordsV2';
+let editingId=null;
 
 function money(n){
-return '৳'+(Number(n)||0).toFixed(2);
+ return '৳'+(Number(n)||0).toFixed(2);
+}
+
+function addItem(desc='',qty=1,price=0){
+ const d=document.createElement('div');
+ d.className='item';
+ d.innerHTML=`
+ <label>পণ্য / কাজের বিবরণ</label>
+ <textarea class="desc" placeholder="বিস্তারিত লিখুন"></textarea>
+ <div class="grid">
+  <div>
+   <label>পরিমাণ</label>
+   <input class="qty" type="number" min="0" value="1">
+  </div>
+  <div>
+   <label>একক মূল্য (৳)</label>
+   <input class="price" type="number" min="0" value="0">
+  </div>
+ </div>
+ <div class="line">
+  <span>লাইন মোট</span>
+  <b class="lineTotal">৳0.00</b>
+ </div>
+ <button class="btn danger no-print remove" type="button">মুছুন</button>
+ `;
+ d.querySelector('.desc').value=desc;
+ d.querySelector('.qty').value=qty;
+ d.querySelector('.price').value=price;
+ d.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));
+ d.querySelector('.remove').onclick=()=>{d.remove();calc()};
+ document.getElementById('items').appendChild(d);
+ calc();
 }
 
 function calc(){
-let s=0;
-document.querySelectorAll('.item').forEach(x=>{
-let t=(Number(x.querySelector('.qty').value)||0)*(Number(x.querySelector('.price').value)||0);
-s+=t;
-x.querySelector('.lineTotal').textContent=money(t);
-});
-let d=Number(document.getElementById('discount').value)||0;
-let e=Number(document.getElementById('extra').value)||0;
-let p=Number(document.getElementById('paid').value)||0;
-let g=Math.max(0,s-d+e);
-document.getElementById('subtotal').textContent=money(s);
-document.getElementById('dshow').textContent=money(d);
-document.getElementById('eshow').textContent=money(e);
-document.getElementById('grand').textContent=money(g);
-document.getElementById('pshow').textContent=money(p);
-document.getElementById('due').textContent=money(Math.max(0,g-p));
+ let subtotal=0;
+ document.querySelectorAll('.item').forEach(x=>{
+  const q=Number(x.querySelector('.qty').value)||0;
+  const p=Number(x.querySelector('.price').value)||0;
+  const total=q*p;
+  subtotal+=total;
+  x.querySelector('.lineTotal').textContent=money(total);
+ });
+ const discount=Number(document.getElementById('discount').value)||0;
+ const extra=Number(document.getElementById('extra').value)||0;
+ const paid=Number(document.getElementById('paid').value)||0;
+ const grand=Math.max(0,subtotal-discount+extra);
+ const due=Math.max(0,grand-paid);
+
+ document.getElementById('subtotal').textContent=money(subtotal);
+ document.getElementById('dshow').textContent=money(discount);
+ document.getElementById('eshow').textContent=money(extra);
+ document.getElementById('grand').textContent=money(grand);
+ document.getElementById('pshow').textContent=money(paid);
+ document.getElementById('due').textContent=money(due);
+ return {subtotal,discount,extra,paid,grand,due};
 }
 
-function addItem(){
-let d=document.createElement('div');
-d.className='item';
-d.innerHTML=`
-<label>বিবরণ</label>
-<textarea placeholder="পণ্য বা কাজের বিস্তারিত লিখুন"></textarea>
-<div class="grid">
-<div><label>পরিমাণ</label><input class="qty" type="number" value="1" min="0" oninput="calc()"></div>
-<div><label>একক মূল্য (৳)</label><input class="price" type="number" value="0" min="0" oninput="calc()"></div>
-</div>
-<div class="line"><span>লাইন মোট</span><b class="lineTotal">৳0.00</b></div>
-<button type="button" class="btn secondary remove" onclick="this.parentElement.remove();calc()">মুছুন</button>`;
-document.getElementById('items').appendChild(d);
-calc();
+function getData(){
+ const totals=calc();
+ return {
+  id:editingId||('ID-'+Date.now()),
+  inv:document.getElementById('inv').value.trim(),
+  date:document.getElementById('date').value,
+  customerName:document.getElementById('customerName').value,
+  customerPhone:document.getElementById('customerPhone').value,
+  items:Array.from(document.querySelectorAll('.item')).map(x=>({
+   desc:x.querySelector('.desc').value,
+   qty:Number(x.querySelector('.qty').value)||0,
+   price:Number(x.querySelector('.price').value)||0
+  })),
+  discount:totals.discount,
+  extra:totals.extra,
+  paid:totals.paid,
+  paymentMethod:document.getElementById('paymentMethod').value,
+  transactionId:document.getElementById('transactionId').value,
+  paymentStatus:document.getElementById('paymentStatus').value,
+  notes:document.getElementById('notes').value,
+  totals
+ };
 }
 
-function getValue(id){
-return document.getElementById(id).value;
-}
-function setValue(id,value){
-document.getElementById(id).value=value??'';
+function getRecords(){
+ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}
+ catch(e){return []}
 }
 
-function saveData(){
-try{
-const data={
-inv:getValue('inv'),
-date:getValue('date'),
-customerName:getValue('customerName'),
-customerPhone:getValue('customerPhone'),
-discount:getValue('discount'),
-extra:getValue('extra'),
-paid:getValue('paid'),
-paymentMethod:getValue('paymentMethod'),
-transactionId:getValue('transactionId'),
-paymentStatus:getValue('paymentStatus'),
-notes:getValue('notes'),
-items:Array.from(document.querySelectorAll('#items .item')).map(item=>({
-description:item.querySelector('textarea').value,
-qty:item.querySelector('.qty').value,
-price:item.querySelector('.price').value
-}))
-};
-localStorage.setItem('invoiceDraft',JSON.stringify(data));
-alert('এই ইনভয়েসের তথ্য সফলভাবে সংরক্ষণ হয়েছে।');
-}catch(error){
-alert('তথ্য সংরক্ষণ করা যায়নি। ব্রাউজারের স্টোরেজ পরীক্ষা করুন।');
-console.error(error);
-}
+function saveInvoice(){
+ const data=getData();
+ if(!data.inv){
+  alert('ইনভয়েস নম্বর লিখুন।');return;
+ }
+ if(!data.customerName.trim()){
+  alert('গ্রাহকের নাম লিখুন।');return;
+ }
+ let records=getRecords();
+ const duplicate=records.find(x=>x.inv===data.inv&&x.id!==data.id);
+ if(duplicate&&!confirm('এই ইনভয়েস নম্বর আগে আছে। পুরোনো রেকর্ডটি আপডেট করবেন?'))return;
+ if(duplicate)data.id=duplicate.id;
+ const index=records.findIndex(x=>x.id===data.id);
+ if(index>=0)records[index]=data;
+ else records.unshift(data);
+
+ try{
+  localStorage.setItem(KEY,JSON.stringify(records));
+  editingId=data.id;
+  showSaved();
+  alert('ইনভয়েস সফলভাবে সংরক্ষণ হয়েছে।');
+ }catch(e){
+  alert('সংরক্ষণ করা যায়নি। মোবাইলে স্টোরেজ খালি আছে কি না দেখুন।');
+ }
 }
 
-function loadData(){
-try{
-const saved=localStorage.getItem('invoiceDraft');
-if(!saved){
-alert('কোনো সংরক্ষিত তথ্য পাওয়া যায়নি।');
-return;
+function showSaved(){
+ const area=document.getElementById('savedArea');
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const records=getRecords().filter(x=>
+  [x.inv,x.customerName,x.customerPhone].join(' ').toLowerCase().includes(q)
+ );
+ area.innerHTML='';
+ if(!records.length){
+  area.textContent='কোনো ইনভয়েস পাওয়া যায়নি।';
+  return;
+ }
+ records.forEach(x=>{
+  const card=document.createElement('div');
+  card.className='saved';
+  const title=document.createElement('b');
+  title.textContent=x.customerName+' — '+x.inv;
+  const info=document.createElement('p');
+  info.textContent='তারিখ: '+(x.date||'')+' | মোট: '+money(x.totals?.grand);
+  const phone=document.createElement('p');
+  phone.textContent='মোবাইল: '+(x.customerPhone||'');
+  const load=document.createElement('button');
+  load.className='btn';
+  load.textContent='খুলুন / সম্পাদনা';
+  load.onclick=()=>loadInvoice(x.id);
+  const del=document.createElement('button');
+  del.className='btn danger';
+  del.textContent='মুছুন';
+  del.onclick=()=>deleteInvoice(x.id);
+  card.append(title,info,phone,load,del);
+  area.appendChild(card);
+ });
 }
-const data=JSON.parse(saved);
-['inv','date','customerName','customerPhone','discount','extra','paid','paymentMethod','transactionId','paymentStatus','notes'].forEach(id=>{
-setValue(id,data[id]);
-});
-const container=document.getElementById('items');
-container.innerHTML='';
-const savedItems=Array.isArray(data.items)&&data.items.length?data.items:[{description:'',qty:1,price:0}];
-savedItems.forEach(item=>{
-addItem();
-const row=container.lastElementChild;
-row.querySelector('textarea').value=item.description||'';
-row.querySelector('.qty').value=item.qty??1;
-row.querySelector('.price').value=item.price??0;
-});
-calc();
-alert('সংরক্ষিত ইনভয়েসের তথ্য ফিরিয়ে আনা হয়েছে।');
-}catch(error){
-alert('সংরক্ষিত তথ্য পড়তে সমস্যা হয়েছে।');
-console.error(error);
+
+function loadInvoice(id){
+ const x=getRecords().find(r=>r.id===id);
+ if(!x)return;
+ editingId=x.id;
+ document.getElementById('inv').value=x.inv||'';
+ document.getElementById('date').value=x.date||'';
+ document.getElementById('customerName').value=x.customerName||'';
+ document.getElementById('customerPhone').value=x.customerPhone||'';
+ document.getElementById('discount').value=x.discount||0;
+ document.getElementById('extra').value=x.extra||0;
+ document.getElementById('paid').value=x.paid||0;
+ document.getElementById('paymentMethod').value=x.paymentMethod||'নগদ';
+ document.getElementById('transactionId').value=x.transactionId||'';
+ document.getElementById('paymentStatus').value=x.paymentStatus||'বকেয়া';
+ document.getElementById('notes').value=x.notes||'';
+ document.getElementById('items').innerHTML='';
+ (x.items||[]).forEach(i=>addItem(i.desc,i.qty,i.price));
+ calc();
+ window.scrollTo({top:0,behavior:'smooth'});
+ alert('ইনভয়েস খোলা হয়েছে। পরিবর্তন করে আবার সংরক্ষণ করতে পারবেন।');
 }
+
+function deleteInvoice(id){
+ if(!confirm('এই ইনভয়েসটি স্থায়ীভাবে মুছে ফেলবেন?'))return;
+ const records=getRecords().filter(x=>x.id!==id);
+ localStorage.setItem(KEY,JSON.stringify(records));
+ if(editingId===id)newInvoice();
+ showSaved();
+}
+
+function newInvoice(){
+ editingId=null;
+ document.getElementById('inv').value='INV-'+Date.now().toString().slice(-7);
+ document.getElementById('date').value=new Date().toISOString().slice(0,10);
+ document.getElementById('customerName').value='';
+ document.getElementById('customerPhone').value='';
+ document.getElementById('discount').value=0;
+ document.getElementById('extra').value=0;
+ document.getElementById('paid').value=0;
+ document.getElementById('paymentMethod').value='নগদ';
+ document.getElementById('transactionId').value='';
+ document.getElementById('paymentStatus').value='আংশিক পরিশোধ';
+ document.getElementById('notes').value='';
+ document.getElementById('items').innerHTML='';
+ addItem();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function printInvoice(){
-window.print();
+ calc();
+ window.print();
 }
 
-calc();
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+addItem();
+showSaved();
 </script>
 </body>
 </html>
